@@ -1,0 +1,187 @@
+{
+  "repository": "sgossner/VSCO-2-CE",
+  "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "license": "CC0-1.0",
+  "samples": [
+    [
+      "bass",
+      "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_D1_v3_rr1.wav",
+      "249f36163d2073c10a9085072324ac90c427641d",
+      3209708
+    ],
+    [
+      "cello",
+      "Strings/Cello Section/susvib/susvib_G1_v3_1.wav",
+      "35971538059e18b8f38cdc556630967777a0a0d5",
+      3370496
+    ],
+    [
+      "cello2",
+      "Strings/Cello Section/susvib/susvib_F2_v3_1.wav",
+      "a384e84a342ab9be12ca55b92c845a3c351b75bf",
+      3062696
+    ],
+    [
+      "short",
+      "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+      "feaa6ecee38e4b5dd478aaf88c2cb1264cc45c4c",
+      896108
+    ],
+    [
+      "short2",
+      "Strings/Cello Section/spic/spic_D2_v2_RR2.wav",
+      "7566f8e267570edcdcf2e1b8069b4e30baaef610",
+      783068
+    ],
+    [
+      "pulse",
+      "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr1.wav",
+      "4894f893f93143180d5234212d0440110dac0b8f",
+      311850
+    ],
+    [
+      "pulse2",
+      "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr2.wav",
+      "ec4376833eaffafb05c1895ed2f31b0f22552f57",
+      290746
+    ],
+    [
+      "violin",
+      "Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav",
+      "401653718e521b65712da594a53d22184f4a207a",
+      1671704
+    ],
+    [
+      "viola",
+      "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+      "c2bdf89eed02c0e7fbb11b52799ac62276787ff8",
+      2314360
+    ],
+    [
+      "trem",
+      "Strings/Viola Section/trem/Violas_trem_A3_v1_rr1.wav",
+      "da970517a0b4ec56b49aa41133b3ed7bc142d01a",
+      2074040
+    ],
+    [
+      "horn",
+      "Brass/F Horn/sus/MOHorn_sus_F2_v3_1.wav",
+      "af9345753c5b31083a3e344dd7bbf6c978de59c3",
+      1692688
+    ],
+    [
+      "horn2",
+      "Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav",
+      "69e3187ccc4d4338931d412a9f50978ca576db5c",
+      2114316
+    ],
+    [
+      "call",
+      "Brass/F Horn/stac/MOHorn_stac_A2_v2_rr1.wav",
+      "6a8e9210be8110d882d8802b6220a5fabc700f14",
+      258348
+    ],
+    [
+      "brass",
+      "Brass/Tenor Trombone/sus/tenortbn_sus_D2_v2_1.wav",
+      "879dbfba0ad741de2c7b34688ce7a6c763b54da2",
+      1733144
+    ],
+    [
+      "fanfare",
+      "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav",
+      "815560ece9f2e8d0ad6a33ba24a014345ea59814",
+      1422408
+    ],
+    [
+      "flute",
+      "Woodwinds/Flute/susvib/LDFlute_susvib_A3_v1_1.wav",
+      "1e8972d4e28dbf8b48e348b93c7862f29b0edfab",
+      2117124
+    ],
+    [
+      "pipe",
+      "Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_1.wav",
+      "19c052eab97d1e823fd7d8344c05d94dc7dd4733",
+      2144718
+    ],
+    [
+      "harp",
+      "Strings/Harp/KSHarp_G3_mf.wav",
+      "a2f7fcc2bce81d039d9c0c529a94159f589f36e1",
+      1806874
+    ],
+    [
+      "harp2",
+      "Strings/Harp/KSHarp_D4_mf.wav",
+      "342eec5072e2c0a7fb7cb03b6f5b46d84ed6ac69",
+      1921690
+    ],
+    [
+      "bell",
+      "Percussion/Glock/glock_medium_C5.wav",
+      "db079c70946137f543820b6a6ac023d0afaac47c",
+      1271310
+    ],
+    [
+      "kettle",
+      "Percussion/Timpani/Timpani3_Hit_v3_rr1_Sum.wav",
+      "1996b4911a0c0a0d6f8ef7e5efd823fbcc7612ff",
+      1608252
+    ],
+    [
+      "kettle2",
+      "Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+      "23f38123671e904b64b45c694deec814daff98ce",
+      1895164
+    ],
+    [
+      "metal",
+      "Percussion/Anvil_Hit1_v2_Sum.wav",
+      "56d7a08cb2b065d37e1942e0997ac5bbeab87ce2",
+      267524
+    ],
+    [
+      "gong",
+      "VSCO 1 Percussion/varMetal/Cymbals/clash/crash_hit_mp_loose.wav",
+      "ef9cefff8628215edfcfa63120ae40c3f4f5b27d",
+      4065220
+    ],
+    [
+      "drum",
+      "VSCO 1 Percussion/drums/bass/bdrum_ff_1.wav",
+      "e6de1eec18fea0f4c766ee266d0bb8db1c91b144",
+      1763962
+    ],
+    [
+      "skin",
+      "VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_f_1.wav",
+      "7022ad161451093e1c7d6e38cf2064be035c4fd2",
+      399286
+    ],
+    [
+      "rim",
+      "VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_f_1.wav",
+      "3bc477042a74225ee2d710971d6643aa87cc45e2",
+      418000
+    ],
+    [
+      "snare",
+      "VSCO 1 Percussion/drums/snare/drum3_marching/snare3_mp_1.wav",
+      "e812385dac5c4a6a92764f1798e326d4cb1a83e6",
+      112972
+    ],
+    [
+      "snare2",
+      "VSCO 1 Percussion/drums/snare/drum3_marching/snare3_f_2.wav",
+      "fccd3a63b7f4b984457004f9a643353eda97c6c8",
+      200080
+    ],
+    [
+      "tenor",
+      "VSCO 1 Percussion/drums/tenor/tenor_lower/tenor_f_1.wav",
+      "d01b47f59e05076c1f14e2eb7ce41f59f89db47d",
+      439828
+    ]
+  ]
+}

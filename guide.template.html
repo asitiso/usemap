@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081727">
+<title>달등지기 · 전장 수첩</title>
+<link rel="icon" href="{{ICON}}">
+<style>
+:root{color-scheme:dark;--dark:#081727;--gold:#ffda8d;--tea:#7fede0;--muted:#b3c7d8;--line:#b7eaff2d}
+*{box-sizing:border-box}html{background:var(--dark);scroll-padding-top:156px}body{margin:0;color:#f4f5ed;font:16px/1.67 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}button,input,summary,a{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:#ffdc7744}
+button,input,a,summary{color:inherit}button,summary{cursor:pointer}button{border:1px solid var(--line);border-radius:12px;background:#18324b}
+:focus-visible{outline:3px solid var(--tea);outline-offset:1px}a{color:var(--tea);text-underline-offset:4px}strong{color:var(--gold)}small{color:var(--muted);font-size:14px}
+.top,.inside,main,footer{width:min(100%,1060px);margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+header{background:linear-gradient(90deg,#041329f9,#031126ba 30%,#05132428 82%),linear-gradient(transparent 50%,var(--dark)),url({{SCENE}}) center 44%/cover}
+.top{padding-block:max(22px,env(safe-area-inset-top)) 16px}.brand{display:flex;gap:10px;align-items:center;font-size:15px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.brand::before{content:"";background:url({{ICON}}) center/contain no-repeat;width:28px;height:28px}
+h1,h2,p{margin:0}h1{font-family:Batang,serif;font-size:clamp(29px,5vw,43px);line-height:1.23;margin:8px 0 6px;letter-spacing:.02em}.top p{color:#e4edf1;font-size:15px}
+.tools{background:var(--dark);z-index:5;position:sticky;top:0;border-bottom:1px solid var(--line)}
+.inside{padding-block:10px 12px}form{display:flex;align-items:center;gap:6px;border:1px solid #81d6e576;border-radius:14px;background:#122a40;padding-left:14px}
+form:focus-within{border-color:var(--tea)}form svg{color:var(--tea);width:20px;flex:none}
+input{display:block;min-width:0;flex:1;padding:7px 4px;height:44px;border:none;outline:none!important;background:transparent;border-radius:0}input::placeholder{color:#abbece}
+form button{font-size:14px;color:var(--tea);min-width:50px;align-self:stretch;border:0;background:none;padding:0 10px 0 4px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:9px}nav a{display:grid;place-items:center;font-weight:600;font-size:15px;min-height:44px;background:#0f263a;border-radius:10px;color:#cbe2f4;text-align:center;text-decoration:none}
+nav a[aria-current]{color:#0b1a2c;background:var(--gold);font-weight:800}
+main{padding-top:14px;min-height:52vh}#status{font-size:15px;color:var(--muted);margin-bottom:12px}
+section h2{font-size:19px;margin:14px 0 8px;color:var(--tea)}section{display:grid;gap:10px}section:first-child h2{margin-top:0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));margin-bottom:6px}
+.card{display:grid;justify-items:center;align-content:start;min-width:0;background:radial-gradient(ellipse at 50% 8%,#24637c66,transparent 64%),linear-gradient(#122940,#0d2035);border:1px solid #75c3db4f;border-radius:16px;padding:6px 0 12px}
+.card:nth-of-type(n+12){background:radial-gradient(ellipse at 50% 8%,#9f623644,transparent 65%),linear-gradient(#172638,#0d2035);border-color:#fab67852}
+.card:hover,.card:active{border-color:var(--gold);background-color:#356285}
+.sprite{display:block;width:min(112px,100%);aspect-ratio:1;background-repeat:no-repeat;filter:drop-shadow(0 5px 6px #04091869)}
+.card b{font-size:17px;line-height:1.35}.card small{font-size:13px;line-height:1.4;padding-top:3px}
+.chapter{min-width:0;border:1px solid var(--line);background:#0f2438;border-radius:14px}.chapter>div{padding:2px clamp(12px,2vw,22px) 14px}
+summary{color:#f5f2e4;display:flex;gap:10px;align-items:center;justify-content:space-between;list-style:none;min-height:52px;font-weight:700;padding:12px clamp(12px,2vw,22px)}
+summary::-webkit-details-marker{display:none}summary::after{content:'＋';color:var(--tea);font-size:19px;font-weight:400}details[open]>summary::after{content:'−'}details[open]>summary{color:var(--gold)}
+.chapter p,.chapter ul,.chapter ol,.chapter table{margin:0 0 12px}.chapter>div>:last-child{margin-bottom:0}.chapter li+li{margin-top:10px}
+ul,ol{padding-left:1.5em}li::marker{color:var(--tea);font-weight:bold}
+table{width:100%;text-align:left;font-size:15px;border-collapse:collapse}th{color:var(--tea);white-space:nowrap}td,th{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}td:first-child{min-width:6em;font-weight:700}
+footer{padding-block:22px max(32px,env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px}
+dialog{width:min(94vw,604px);max-height:92vh;max-height:92dvh;overscroll-behavior:contain;border:1px solid #f8d78c80;border-radius:18px;background:#0c2034;color:inherit;padding:0;box-shadow:0 20px 55px #0007}
+body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:#010816d9}
+.dialog-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;background:#0d2135;border-bottom:1px solid var(--line);padding:6px 10px}.dialog-bar button{font-size:14px;font-weight:700;min-width:54px;padding:0 12px;height:44px}.dialog-bar b{flex:1;text-align:center;font-size:14px;color:var(--muted)}#close{background:var(--gold);color:var(--dark)}
+#profile{padding:6px clamp(12px,3vw,22px) 18px}.bio{display:flex;align-items:center;gap:10px}.bio .sprite{width:clamp(84px,24vw,118px);flex:none}
+.bio h2{font-size:25px;line-height:1.28}.bio p{font-size:14px;color:var(--tea);margin:3px 0}
+.combo{color:#dae7f1;background:#122e44;padding:12px 16px;border-radius:12px;margin-top:6px;font-size:15px}.combo b,.combo strong{display:block;font-size:16px}.combo b{color:var(--tea);font-size:14px;margin-bottom:4px}
+.skills{list-style:none;margin:4px 0 14px;padding:0}.skills li{border-bottom:1px solid var(--line);padding-top:12px}.skills li>div{display:flex;align-items:center;gap:10px}.skills small{font-weight:bold;color:var(--tea)}.skills li:last-child small{color:var(--gold)}
+.skills em{margin-left:auto;font-size:14px;color:var(--muted);font-style:normal}.skills li strong{font-size:14px}.skills summary{font-size:14px;min-height:44px;font-weight:500;padding:4px 0;color:#bad1e3}.skills p,#profile>p{font-size:15px;margin:4px 0 6px}
+@media(max-width:760px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+nav a{font-size:14px}table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-top:1px solid var(--line)}td{padding:4px 0;border:none;display:grid;grid-template-columns:minmax(64px,24%) 1fr;gap:12px}td::before{content:attr(data-label);font-size:13px;font-weight:500;color:var(--tea);padding-top:2px}td:first-child{font-size:16px;color:#fff5dc}
+}
+@media(max-width:560px){html{scroll-padding-top:181px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{grid-template-columns:repeat(3,1fr)}.card b{font-size:16px}
+.card small{font-size:12px}.card{padding:3px 0 10px;border-radius:12px}.top,.inside,main{padding-inline:max(11px,env(safe-area-inset-left)) max(11px,env(safe-area-inset-right))}
+.top{padding-block:max(14px,env(safe-area-inset-top)) 8px}.top p{font-size:14px}.brand{font-size:14px}.brand::before{height:22px;width:22px}.chapter{font-size:15px}#status{font-size:14px}
+}
+@media(max-height:500px){.tools{position:static}.top{display:flex;gap:16px;align-items:center;padding-block:15px}.top h1{font-size:24px;margin:0}.top p{font-size:13px}.inside{padding-block:4px 10px}html{scroll-padding-top:5px}}
+{{CSS}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">달등지기</div><h1>전장 수첩</h1><p>영웅 22명 · 기술 88개 · 수비부터 반격까지</p></div></header>
+<div class="tools"><div class="inside">
+<form role="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+<input aria-label="수첩 전체 검색" placeholder="영웅, 기술, 재료, 작전 검색" autocomplete="off" enterkeyhint="search" spellcheck="false">
+<button type="button" id="clear" hidden>지우기</button>
+</form>
+<nav aria-label="분류">{{NAV}}</nav>
+</div></div>
+<main>
+<p id="status" aria-live="polite"></p>
+{{PAGES}}
+</main>
+<dialog aria-labelledby="hero-title">
+<div class="dialog-bar"><button id="prev">이전</button><button id="next">다음</button><b id="position"></b><button id="close" autofocus>닫기</button></div>
+<div id="profile"></div>
+</dialog>
+<footer>달등지기 1.3　·　오프라인 수첩<br>참고 자료의 외부 링크를 열 때만 인터넷을 사용합니다.</footer>
+<script>
+'use strict'
+const one=s=>document.querySelector(s),all=(s,p=document)=>Array.from(p.querySelectorAll(s))
+const input=one('input'),clear=one('#clear'),msg=one('#status'),dialog=one('dialog')
+const tabs=all('nav a'),pages=all('section'),chapters=all('.chapter'),cards=all('.card')
+const clean=s=>s.toLowerCase().normalize().replace(/\s+/g,'')
+const text=new Map()
+let selected=0,active='heroes',nearby=cards
+for(const el of cards)text.set(el,clean(one('#h'+el.dataset.hero).content.textContent))
+for(const table of all('table')){
+ const labels=all('th',table).map(el=>el.textContent)
+ for(const tr of all('tbody tr',table)){
+  text.set(tr,clean(tr.textContent))
+  all('td',tr).forEach((td,i)=>{
+   td.dataset.label=labels[i]||''
+   const value=document.createElement('span')
+   value.append(...td.childNodes)
+   td.append(value)
+  })
+ }
+}
+for(const el of chapters)text.set(el,clean(el.textContent))
+let storedOpen
+function render(){
+ const q=input.value.trim().toLowerCase().normalize().split(/\s+/g).filter(Boolean)
+ const searching=!!q.length,match=el=>q.every(term=>text.get(el).includes(term))
+ if(searching&&!storedOpen)storedOpen=new Set(chapters.filter(ch=>ch.open))
+ if(!searching&&storedOpen){for(const ch of chapters)ch.open=storedOpen.has(ch);storedOpen=null}
+ clear.hidden=!input.value
+ for(const t of tabs){
+  if(!searching&&t.hash==='#'+active)t.setAttribute('aria-current','page')
+  else t.removeAttribute('aria-current')
+ }
+ const exact=cards.find(el=>clean(el.querySelector('b').textContent)===q.join(''))
+ for(const el of cards)el.hidden=searching&&(exact?el!==exact:!match(el))
+ nearby=cards.filter(el=>!el.hidden)
+ one('.grid').hidden=nearby.length===0
+ let count=0
+ for(const ch of chapters){
+  ch.hidden=searching&&!match(ch)
+  if(searching&&ch.hidden)continue
+  if(searching){ch.open=true;count++}
+  for(const table of all('table',ch)){
+   const rows=all('tbody tr',table)
+   const focus=searching&&rows.some(match)
+   for(const tr of rows)tr.hidden=focus&&!match(tr)
+  }
+ }
+ for(const p of pages){
+  p.hidden=searching?!p.querySelector('.card:not([hidden]),.chapter:not([hidden])'):p.dataset.page!==active
+  p.querySelector('h2').hidden=!searching
+ }
+ msg.textContent=searching?(count+nearby.length?'전체 검색　·　영웅 '+nearby.length+'명　공략 '+count+'건':'일치하는 항목이 없습니다. 짧은 단어로 찾아보세요.'):active==='heroes'?'영웅을 눌러 터치 순서와 강화 효과를 확인하세요.':'제목을 누르면 상세한 방법이 열립니다.'
+}
+function toPage(){
+ active=tabs.some(t=>t.hash===location.hash)?location.hash.slice(1):'heroes'
+ input.value=''
+ render()
+ window.scrollTo(0,0)
+}
+for(const a of all('a[href^="#"]'))a.addEventListener('click',e=>{if(a.hash===location.hash){e.preventDefault();toPage()}})
+window.addEventListener('hashchange',toPage)
+one('form').onsubmit=e=>{e.preventDefault();input.blur();render();window.scrollTo(0,0)}
+input.oninput=()=>{render();if(window.scrollY>one('header').offsetHeight)window.scrollTo(0,one('header').offsetHeight)}
+input.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing){input.value='';render()}}
+clear.onclick=()=>{input.value='';render();window.scrollTo(0,0)}
+function show(i){
+ selected=(i+nearby.length)%nearby.length
+ const card=nearby[selected]
+ one('#profile').replaceChildren(one('#h'+card.dataset.hero).content.cloneNode(true))
+ one('#position').textContent=(selected+1)+' / '+nearby.length
+ one('#prev').hidden=one('#next').hidden=nearby.length<2
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+for(const card of cards)card.onclick=()=>show(nearby.indexOf(card))
+one('#prev').onclick=()=>show(selected-1)
+one('#next').onclick=()=>show(selected+1)
+one('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{
+ if(e.target!==dialog)return
+ const r=dialog.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)dialog.close()
+}
+toPage()
+</script>
+</body>
+</html>
