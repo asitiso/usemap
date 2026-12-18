@@ -75,7 +75,8 @@ function combatAudio(p){
    }
    mask|=1
   }
-  if(age>=f.travel&&!(mask&2)){
+  const contactKnown=f.slot!==0||f.land||f.miss
+  if(age>=f.travel&&!(mask&2)&&(contactKnown||age-f.travel>=.112)){
    if(age-f.travel<.112&&(f.slot!==0||f.land)&&!f.miss){
     Sounds.play(f.slot===0?'land':'finish',(f.b.x-480)/480,f)
     if(f.melee&&prefs.vibe&&(f.art||f.heavy))navigator.vibrate?.(9)

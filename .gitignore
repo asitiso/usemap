@@ -11,6 +11,7 @@ node_modules/
 *.jks
 *.keystore
 /달등지기.html
+/달등지기-수노-효과음.html
 /*.apk
 /*.zip
 /*.mp3

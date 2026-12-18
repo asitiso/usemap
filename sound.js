@@ -21,6 +21,17 @@ const Sounds=(()=>{
  ]
  function create(ac,rand=Math.random){
   const samples=Score.bank(ac),bus={},master=ac.createGain(),fx=ac.createGain(),mix=ac.createGain()
+  const projectFoley=new Map()
+  for(const [name,encoded] of Object.entries(globalThis.localRangedFoley||{})){
+   const pcm=atob(encoded)
+   const buffer=ac.createBuffer(1,pcm.length/2,24000)
+   const data=buffer.getChannelData(0)
+   for(let n=0;n<data.length;n++){
+    const bits=pcm.charCodeAt(n*2)|(pcm.charCodeAt(n*2+1)<<8)
+    data[n]=(bits<<16>>16)/32768
+   }
+   projectFoley.set(name,buffer)
+  }
   const limiter=ac.createDynamicsCompressor()
   limiter.threshold.value=-9;limiter.knee.value=6;limiter.ratio.value=12
   limiter.attack.value=.002;limiter.release.value=.147
@@ -75,6 +86,16 @@ const Sounds=(()=>{
     const life=samples.note(id,n+(exact?0:detune),at+dt,len,amp*duck,out,0,.001,Math.min(.24,len*.48))
     if(life)voices.push(life)
    }
+   function foley(id,gain){
+    const clip=projectFoley.get(id)
+    if(!clip||voices.length>=limit)return
+    const node=ac.createBufferSource(),level=ac.createGain()
+    node.buffer=clip;node.playbackRate.value=bend
+    level.gain.value=gain*duck
+    node.connect(level);level.connect(out)
+    node.start(at)
+    voices.push(at+clip.duration/bend)
+   }
    function envelope(node,len,amp,rise,delay,fall){
     const g=ac.createGain(),start=at+delay,end=start+len
     g.gain.setValueAtTime(.00001,start)
@@ -104,6 +125,7 @@ const Sounds=(()=>{
    const {hero=0,slot=0,tiger=false,heavy=false,art}=event||{}
    const [pitch,texture,freq]=palette[hero]
    const flavor=tiger?'claw':texture
+   const projectile=event?.slot===0&&Number.isFinite(event.travel)&&!event.melee
    const loud=event&&art==='burst'||slot===4?1.31:slot>0?1.13:1
    const blunt=['stone','clay','wood','skin','bronze','sun','gear'].includes(flavor)
    const bright=['glass','star','frost','silk'].includes(flavor)
@@ -117,6 +139,30 @@ const Sounds=(()=>{
     }
    }
    function launch(){
+    if(projectile){
+     const flight=Math.max(.045,Math.min(.31,event.travel))
+     const bow=flavor==='bow'
+     const mechanical=flavor==='gear'||flavor==='stage'
+     const airStart=Math.min(.029,flight*.22)
+     if(bow){
+      foley('bowLaunch',.29)
+      sample('rim',56,.057,.14)
+      // Two unequal modes give the bowstring a dry, short snap.
+      tone(216,.069,.16,0,143,'triangle')
+      tone(468,.043,.069,.002,413)
+      wind(4740,1380,flight-airStart,.30,airStart,.009,1.8)
+      tone(2780,Math.max(.035,flight-airStart),.028,airStart,814)
+     }else{
+      foley('magicLaunch',.22)
+      if(mechanical)sample('rim',61,.066,.19)
+      const body=flavor==='bolt'?129:flavor==='frost'?274:184
+      tone(body*1.8,.074,.13,0,body,'triangle')
+      wind(freq*1.2,Math.max(480,freq*.48),flight-airStart,.32,airStart,.018,flavor==='bolt'?1.45:.78)
+      if(bright)tone(freq*.62,.078,.054,.006,freq*.34)
+      else wind(freq*.62,260,.087,.15,.008,.007,.55)
+     }
+     return
+    }
     if(flavor==='bow'){
      sample('short',62,.127,.169);sample('rim',71,.073,.143)
      wind(3410,930,.112,.19,.005,.007,.66);tone(455,.087,.067,.002,165,'triangle')
@@ -142,6 +188,23 @@ const Sounds=(()=>{
    }
    function land(){
     const k=loud*(key==='finish'?1.16:1)
+    if(projectile){
+     const bow=flavor==='bow'
+     foley(bow?'bowLand':'magicLand',heavy?.42:.32)
+     if(heavy){
+      sample('metal',bow?58:47,.124,.142*k)
+      wind(4170,930,.082,.26*k,0,.004,1.3)
+     }else{
+      sample(bow?'rim':'skin',bow?56:60,.092,(bow?.24:.17)*k)
+      wind(bow?2440:3100,475,bow?.072:.132,.23*k,0,.005,.72)
+     }
+     tone(bow?239:190,.115,.15*k,.004,bow?92:65,'triangle')
+     if(!bow){
+      if(bright)sample('bell',pitch+5,.145,.082*k,.018)
+      else wind(freq,Math.max(410,freq*.26),.148,.19*k,.013,.013,flavor==='bolt'?1.8:.68)
+     }
+     return
+    }
     // Body, leading crack and a material-specific tail. Even tiny speakers
     // hear the upper impact layer above the low thump.
     const soft=!blunt&&!heavy&&flavor!=='blade'
